@@ -14,8 +14,8 @@ export function postCity(ctx) {
   const lat = ctx.request.body.lat?.trim();
   const lon = ctx.request.body.lon?.trim();
 
-  addPlace({ city, lat, lon });
-  ctx.body = pug.renderFile("views/cities.pug", { cities: getPlaces() });
+  const createdCity = addPlace({ city, lat, lon });
+  ctx.body = pug.renderFile("views/city.pug", { city: createdCity });
 }
 
 export function deleteCity(ctx) {

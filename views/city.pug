@@ -1,0 +1,4 @@
+li.list-group-item.d-flex.justify-content-between.align-items-center
+  span #{city.city} (#{city.lat}, #{city.lon})
+  button(hx-delete=`/cities/${city.id}` hx-target="#cities" hx-swap="innerHTML" class="btn btn-danger btn-sm ms-2") Delete
+  button(hx-get=`/weather?city=${encodeURIComponent(city.city)}&lat=${city.lat}&lon=${city.lon}` hx-target="#weather" hx-swap="innerHTML" class="btn btn-info ms-2") Get Weather

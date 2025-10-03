@@ -8,7 +8,9 @@ export function getPlaces() {
 
 export function addPlace({city, lat, lon}) {
   if (city && lat && lon && !places.some(p => p.city === city)) {
-    places.push({ id: places.length + 1, city, lat: parseFloat(lat), lon: parseFloat(lon) });
+    const newCity = { city, lat: parseFloat(lat), lon: parseFloat(lon) };
+    places.push({ id: places.length + 1, ...newCity });
+    return newCity;
   }
 }
 

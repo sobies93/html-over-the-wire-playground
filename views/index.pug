@@ -7,7 +7,7 @@ html(lang="en")
     script(src="https://unpkg.com/htmx.org@1.9.10")
   body(class="container py-4")
     h1.mb-4.text-primary Generic Weather App
-    form(id="add-city-form" class="mb-3 row g-2" hx-post="/cities" hx-target="#cities" hx-swap="outerHTML")
+    form(id="add-city-form" class="mb-3 row g-2" hx-post="/cities" hx-target="#cities" hx-swap="beforeend")
       div(class="col-auto")
         input(type="text" name="city" placeholder="City" class="form-control" required)
       div(class="col-auto")
@@ -17,6 +17,6 @@ html(lang="en")
 
       div(class="col-auto")
         button(type="submit" class="btn btn-success") Add City
-    div(id="cities")
+    div
       include cities.pug
     div(id="weather" class="mb-3")
