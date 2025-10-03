@@ -1,0 +1,19 @@
+.modal-content
+    .modal-header
+    h5.modal-title#editCityModalLabel Edit City
+    button.btn-close(type='button' data-bs-dismiss='modal' aria-label='Close')
+    form#editCityForm(method='POST' hx-post=`/cities/${city.id}` hx-target=`#city-${city.id}` hx-swap="outerHTML")
+        input(type="hidden" name="_method" value="PUT")
+        .modal-body
+            .mb-3
+            label.form-label(for='city') City Name
+            input.form-control(type='text' id='city' name='city' required value=city.city)
+            .mb-3
+            label.form-label(for='lat') Latitude
+            input.form-control(type='text' id='lat' name='lat' required value=city.lat)
+            .mb-3
+            label.form-label(for='lon') Longitude
+            input.form-control(type='text' id='lon' name='lon' required value=city.lon)
+        .modal-footer
+            button.btn.btn-secondary(type='button' data-bs-dismiss='modal') Close
+            button.btn.btn-primary(type='submit' data-bs-dismiss='modal') Save changes

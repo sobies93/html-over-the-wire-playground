@@ -1,7 +1,7 @@
 import Koa from "koa";
 import Router from "@koa/router";
 import bodyParser from "koa-bodyparser";
-import { getIndex, getCities, postCity, deleteCity } from "./routes/cities.js";
+import { getIndex, getCities, postCity, deleteCity, editCity, putCity } from "./routes/cities.js";
 import { getWeather } from "./routes/weather.js";
 
 const app = new Koa();
@@ -27,6 +27,14 @@ router.delete('/cities/:id', async (ctx) => {
 
 router.get('/weather/:id', async (ctx) => {
   await getWeather(ctx);
+});
+
+router.get('/cities/:id/edit', async (ctx) => {
+  editCity(ctx);
+});
+
+router.post('/cities/:id', async (ctx) => {
+  putCity(ctx);
 });
 
 app.use(router.routes()).use(router.allowedMethods());

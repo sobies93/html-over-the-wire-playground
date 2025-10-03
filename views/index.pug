@@ -5,6 +5,7 @@ html(lang="en")
     title HTML Over The Wire Playground
     link(rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css")
     script(src="https://unpkg.com/htmx.org@1.9.10")
+    script(src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js")
   body(class="container py-4")
     h1.mb-4.text-primary Generic Weather App
     form(id="add-city-form" class="mb-3 row g-2" hx-post="/cities" hx-target="#cities" hx-swap="beforeend")
@@ -18,5 +19,8 @@ html(lang="en")
       div(class="col-auto")
         button(type="submit" class="btn btn-success") Add City
     div
+      h2.mb-3.text-secondary Cities
       include cities.pug
     div(id="weather" class="mb-3")
+    .modal.fade#editCityModal(tabindex='-1' aria-labelledby='editCityModalLabel' aria-hidden='true')
+      .modal-dialog#editCityModalDialog
