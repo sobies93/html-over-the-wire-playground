@@ -1,0 +1,10 @@
+doctype html
+html(lang="en")
+  head
+    meta(charset="UTF-8")
+    title Generic Weather App
+    script(src="https://unpkg.com/htmx.org@1.9.10")
+  body
+    h1 Generic Weather App
+    button(hx-get="/weather" hx-target="#weather" hx-swap="innerHTML") Get Weather
+    div(id="weather")

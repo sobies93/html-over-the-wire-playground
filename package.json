@@ -1,14 +1,16 @@
 {
   "name": "html-over-the-wire-playground",
   "version": "1.0.0",
-  "main": "index.js",
+  "main": "application.js",
   "type": "module",
   "scripts": {
-    "start": "node index.js"
+    "start": "nodemon application.js"
   },
   "dependencies": {
     "@koa/router": "^14.0.0",
-    "koa": "^2.14.2"
+    "koa": "^2.14.2",
+    "pug": "^3.0.3",
+    "node-fetch": "^3.3.2"
   },
   "devDependencies": {
     "nodemon": "^3.1.10"
