@@ -1,0 +1,17 @@
+let places = [
+  { id: 1, city: "Warsaw", lat: 52.2297, lon: 21.0122 }
+];
+
+export function getPlaces() {
+  return places;
+}
+
+export function addPlace({city, lat, lon}) {
+  if (city && lat && lon && !places.some(p => p.city === city)) {
+    places.push({ id: places.length + 1, city, lat: parseFloat(lat), lon: parseFloat(lon) });
+  }
+}
+
+export function removePlace(id) {
+  places = places.filter((p) => p.id !== id);
+}
