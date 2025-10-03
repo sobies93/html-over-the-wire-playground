@@ -1,8 +1,5 @@
 div
-  if cities.length
     h2.mb-3.text-secondary Cities
     ul#cities.list-group.mb-3
       each city in cities
         include city.pug
-  else
-    p.text-muted No cities added yet.

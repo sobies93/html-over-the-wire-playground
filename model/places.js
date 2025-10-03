@@ -6,6 +6,10 @@ export function getPlaces() {
   return places;
 }
 
+export function getPlace(id) {
+  return places.find((p) => p.id === id);
+}
+
 export function addPlace({city, lat, lon}) {
   if (city && lat && lon && !places.some(p => p.city === city)) {
     const newCity = { city, lat: parseFloat(lat), lon: parseFloat(lon) };

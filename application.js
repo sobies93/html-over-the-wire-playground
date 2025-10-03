@@ -25,9 +25,8 @@ router.delete('/cities/:id', async (ctx) => {
   deleteCity(ctx);
 });
 
-router.get('/weather', async (ctx) => {
-  const { lat, lon, city } = ctx.query;
-  await getWeather(ctx, { lat, lon, city });
+router.get('/weather/:id', async (ctx) => {
+  await getWeather(ctx);
 });
 
 app.use(router.routes()).use(router.allowedMethods());
